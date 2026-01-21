@@ -1,0 +1,44 @@
+// Use Odoo's color variables if available, or fallbacks
+$red-custom: #f8d7da;
+$red-text: #721c24;
+$blue-custom: #dbeafe;
+$blue-text: #084298;
+$green-custom: #d1e7dd;
+$green-text: #0f5132;
+
+// Apply background color to rows based on decoration classes
+// In Odoo 17, decoration-danger usually adds text-danger class.
+// If we want background colors, we need to target the row properly.
+// Note: Odoo standard list view allows text decoration. Full row background
+// is non-standard but can be achieved if the row has a specific class.
+// Since the XML uses decoration-danger="tag == 'red'", Odoo adds `text-danger` to the row.
+// It does NOT add a class like `o_row_tag_red` automatically.
+// We will target the text classes, but be careful not to override selection styles.
+
+.o_list_view .o_data_row {
+    &.text-danger > .o_data_cell {
+        background-color: $red-custom !important; // override zebra striping
+        color: $red-text;
+    }
+    &.text-info > .o_data_cell {
+        background-color: $blue-custom !important;
+        color: $blue-text;
+    }
+    &.text-success > .o_data_cell {
+        background-color: $green-custom !important;
+        color: $green-text;
+    }
+}
+
+// Badge styles - Ensure they look correct if not using standard pill widgets
+.o_field_widget.o_field_badge {
+    &.o_badge_red {
+        @include o-badge-color($red-text, $red-custom);
+    }
+    &.o_badge_blue {
+        @include o-badge-color($blue-text, $blue-custom);
+    }
+    &.o_badge_green {
+        @include o-badge-color($green-text, $green-custom);
+    }
+}
